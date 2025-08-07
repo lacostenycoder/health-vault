@@ -1,0 +1,367 @@
+# HealthVault EHR System - Comprehensive .gitignore
+# Covers Rails API backend and React frontend
+
+# ====================
+# SECRETS & CREDENTIALS
+# ====================
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+config/master.key
+config/credentials.yml.enc
+.secret
+secrets.yml
+
+# ====================
+# RAILS BACKEND
+# ====================
+
+# Database files
+*.sqlite3
+*.sqlite3-*
+*.db
+db/*.sqlite3
+db/*.sqlite3-journal
+db/*.sqlite3-wal
+db/*.sqlite3-shm
+
+# Log files
+log/*
+*.log
+!log/.keep
+
+# Rails temporary files - exclude ALL tmp files
+tmp/
+!tmp/.keep
+
+# Rails storage and uploads
+storage/
+public/uploads/
+public/packs/
+public/packs-test/
+public/assets/
+
+# PID files
+*.pid
+*.pid.lock
+
+# Rails credentials and master key
+config/master.key
+/config/credentials.yml.enc
+
+# Bootsnap cache
+tmp/bootsnap*
+tmp/cache/
+**/tmp/cache/
+**/tmp/bootsnap/
+**/bootsnap/
+bootsnap-*
+
+# Additional Rails temporary files
+tmp/pids/
+tmp/sockets/
+tmp/restart.txt
+
+# ====================
+# REACT FRONTEND
+# ====================
+
+# Dependencies
+healthvault-frontend/node_modules/
+healthvault-frontend/npm-debug.log*
+healthvault-frontend/yarn-debug.log*
+healthvault-frontend/yarn-error.log*
+healthvault-frontend/lerna-debug.log*
+
+# Runtime data
+healthvault-frontend/pids
+healthvault-frontend/*.pid
+healthvault-frontend/*.seed
+healthvault-frontend/*.pid.lock
+
+# Build outputs
+healthvault-frontend/build/
+healthvault-frontend/dist/
+healthvault-frontend/.next/
+healthvault-frontend/out/
+
+# Testing
+healthvault-frontend/coverage/
+healthvault-frontend/.nyc_output/
+
+# ESLint cache
+healthvault-frontend/.eslintcache
+
+# Optional npm cache directory
+healthvault-frontend/.npm
+
+# Optional eslint cache
+healthvault-frontend/.eslintcache
+
+# Microbundle cache
+healthvault-frontend/.rpt2_cache/
+healthvault-frontend/.rts2_cache_cjs/
+healthvault-frontend/.rts2_cache_es/
+healthvault-frontend/.rts2_cache_umd/
+
+# Optional REPL history
+healthvault-frontend/.node_repl_history
+
+# Yarn Integrity file
+healthvault-frontend/.yarn-integrity
+
+# Parcel-bundler cache (https://parceljs.org/)
+healthvault-frontend/.cache
+healthvault-frontend/.parcel-cache
+
+# Storybook build outputs
+healthvault-frontend/storybook-static
+
+# ====================
+# RUBY & GEMS
+# ====================
+
+# Bundler
+.bundle/
+vendor/bundle/
+vendor/cache/
+.bundler/
+
+# RubyGems
+*.gem
+
+# Ruby version managers
+.rvmrc
+.ruby-version
+.ruby-gemset
+
+# ====================
+# TESTING & COVERAGE
+# ====================
+
+# RSpec
+spec/examples.txt
+spec/tmp/
+coverage/
+.rspec_status
+
+# Test artifacts
+test/tmp/
+test/version_tmp/
+capybara-*.html
+
+# VCR cassettes (keep these usually, but can ignore if needed)
+# spec/vcr_cassettes/
+# spec/fixtures/vcr_cassettes/
+
+# Jest coverage (React)
+healthvault-frontend/coverage/
+
+# ====================
+# SYSTEM & OS FILES
+# ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# macOS Thumbnails
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.nfs*
+
+# ====================
+# EDITORS & IDEs
+# ====================
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# JetBrains IDEs
+.idea/
+*.swp
+*.swo
+*~
+
+# Vim
+*.swp
+*.swo
+*.swn
+.vimrc.local
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Atom
+.ftpconfig
+.sftpconfig
+
+# ====================
+# DEVELOPMENT TOOLS
+# ====================
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Vagrant
+.vagrant/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# ====================
+# HEALTHCARE SPECIFIC
+# ====================
+
+# HIPAA - Never commit PHI or sensitive medical data
+test_patient_data/
+sample_medical_records/
+phi_data/
+patient_exports/
+medical_images/
+lab_results_real/
+
+# FHIR test data (real)
+fhir_real_data/
+real_patient_bundles/
+
+# HL7 messages containing real data
+hl7_real/
+real_messages/
+
+# Audit logs with real data
+audit_logs_production/
+
+# Database dumps
+*.sql
+*.dump
+
+# SSL certificates and keys
+ssl/
+certificates/
+*.crt
+*.csr
+*.key
+*.pem
+
+# ====================
+# DOCUMENTATION BUILDS
+# ====================
+
+# YARD documentation
+.yardoc/
+doc/
+
+# RDoc
+rdoc/
+
+# ====================
+# MISC FILES
+# ====================
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Backup files
+*.bak
+*.backup
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Local configuration overrides
+config/database.local.yml
+config/application.local.yml
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Redis dump file
+dump.rdb
+
+# Elasticsearch
+elasticsearch/
+
+# Session files
+.session
+
+# ====================
+# CLOUD & DEPLOYMENT
+# ====================
+
+# AWS
+.aws/
+
+# Heroku
+.env.production
+
+# Capistrano
+config/deploy.local.rb
+
+# ====================
+# EXAMPLES TO KEEP
+# ====================
+
+# Keep example/template files
+!.env.example
+!docker-compose.example.yml
+!config/database.example.yml
+!config/application.example.yml
+!spec/fixtures/files/.keep
+!tmp/.keep
+!log/.keep
+
+# Keep essential empty directories
+!storage/.keep
+!public/.keep
+
